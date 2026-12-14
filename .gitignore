@@ -14,7 +14,7 @@ buildNumber.properties
 !/.mvn/wrapper/maven-wrapper.jar
 
 # ==========================================
-# Eclipse IDE & WTP (Web Tools Platform)
+# Eclipse IDE & WTP (Web Tools Platform) y Visual Studio Code
 # ==========================================
 .metadata/
 bin/
@@ -27,6 +27,7 @@ local.properties
 .settings/
 .loadpath
 .recommenders
+.vscode/
 
 # Archivos específicos de proyecto de Eclipse (generados por m2e)
 .classpath
