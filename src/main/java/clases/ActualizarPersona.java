@@ -18,18 +18,23 @@ public class ActualizarPersona extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		Integer id = parseId(request.getParameter("id"));
+		// EN LOS SERVLETS, COMO SON EL CONTROLADOR, SE ENCARGA DE LA LÓGICA DE CONTROL
+
+		// PRIMER PASO: OBTENER LOS PARÁMETROS DE LA PETICIÓN (SI HAY)
+		Integer id = parseId(request.getParameter("id")); // OBTIENE TODO EN CADENA DE TEXTO
 		if (id == null) {
 			response.sendRedirect("listar");
 			return;
 		}
 
+		// SEGUNDO PASO: HABLO CON EL MODELO PARA OBTENER DATOS (SI LOS NECESITO)
 		Persona enviada = Persona.getById(id);
 		if (enviada == null) {
 			response.sendRedirect("listar");
 			return;
 		}
 
+		// TERCER PASO: ENVÍO LOS DATOS A LA VISTA
 		request.setAttribute("persona", enviada);
 		request.getRequestDispatcher("actualizar.jsp").forward(request, response);
 	}
@@ -39,6 +44,7 @@ public class ActualizarPersona extends HttpServlet {
 			throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
 
+		// OBTENER PARAMETROS, SI LO NECESITO
 		Integer id = parseId(request.getParameter("id"));
 		if (id == null) {
 			response.sendRedirect("listar");
@@ -58,7 +64,10 @@ public class ActualizarPersona extends HttpServlet {
 			return;
 		}
 
+		// HABLO EL MODELO PARA TRABAJAR CON LOS DATOS
 		Persona.update(persona);
+
+		// ENVIO LOS DATOS A LA VISTA
 		response.sendRedirect("listar");
 	}
 
