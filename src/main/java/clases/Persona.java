@@ -1,6 +1,10 @@
 package clases;
 
 import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -73,6 +77,27 @@ public class Persona implements Serializable {
 
 	public static List<Persona> listar() {
 		List<Persona> personas = new ArrayList<>();
+		String sql = "SELECT id, cedula, nombre, apellido FROM personas ORDER BY id ASC";
+
+		try {
+			Connection conn = DatabaseConnection.getInstance().getConnection();
+			try (PreparedStatement stmt = conn.prepareStatement(sql);
+					ResultSet rs = stmt.executeQuery()) {
+				while (rs.next()) {
+					Persona persona = new Persona(
+							rs.getInt("id"),
+							rs.getString("cedula"),
+							rs.getString("nombre"),
+							rs.getString("apellido")
+					);
+					personas.add(persona);
+				}
+			}
+		} catch (SQLException e) {
+			System.err.println("Error al listar personas: " + e.getMessage());
+			e.printStackTrace();
+		}
+
 		return personas;
 	}
 
