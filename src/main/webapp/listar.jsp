@@ -13,6 +13,7 @@
 
 	<h1>Gestión de Usuarios - Listar</h1>
 
+	<a href="index.html">Regresar al inicio</a> |
 	<a href = "#">Nueva Persona</a>
 
 	<table>
