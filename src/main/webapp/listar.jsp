@@ -2,50 +2,60 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 
-
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Usuarios - Listar</title>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+	<main class="container">
+		<section class="card">
+			<h1>Gestión de Usuarios - Listar</h1>
 
-	<h1>Gestión de Usuarios - Listar</h1>
+			<p>
+				<a href="index.html">Regresar al inicio</a> |
+				<a href="CrearPersona">Nueva Persona</a>
+			</p>
 
-	<a href="index.html">Regresar al inicio</a> |
-	<a href = "#">Nueva Persona</a>
-
-	<table>
-
-		<thead>
-			<tr>
-				<td>Id</td>
-				<td>Cedula</td>
-				<td>Nombre</td>
-				<td>Apellido</td>
-				<td>Acciones</td>
-			</tr>
-
-		</thead>
-		<tbody>
-
-			<c:forEach items="${personas}" var="p">
-				<tr>
-					<td>${p.getId()}</td>
-					<td>${p.getCedula()}</td>
-					<td>${p.getNombre()}</td>
-					<td>${p.getApellido()}</td>
-					<!--  LE TENGO QUE LLAMAR AL SERVLET -->
-					<td><a href = "ActualizarPersona?id=${p.id }">Editar</a> | <a href = "EliminarPersona?id=${p.id}"> Eliminar</a></td>
-				</tr>
-
-			</c:forEach>
-
-
-		</tbody>
-
-	</table>
-
+			<table>
+				<thead>
+					<tr>
+						<th>Id</th>
+						<th>Cédula</th>
+						<th>Nombre</th>
+						<th>Apellido</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
+				<tbody>
+					<c:choose>
+						<c:when test="${empty personas}">
+							<tr>
+								<td colspan="5">No hay personas registradas.</td>
+							</tr>
+						</c:when>
+						<c:otherwise>
+							<c:forEach items="${personas}" var="p">
+								<tr>
+									<td>${p.id}</td>
+									<td>${p.cedula}</td>
+									<td>${p.nombre}</td>
+									<td>${p.apellido}</td>
+									<!-- LE TENGO QUE LLAMAR AL SERVLET -->
+									<td>
+										<a href="ActualizarPersona?id=${p.id}">Editar</a> |
+										<a href="EliminarPersona?id=${p.id}">Eliminar</a>
+									</td>
+								</tr>
+							</c:forEach>
+						</c:otherwise>
+					</c:choose>
+				</tbody>
+			</table>
+		</section>
+	</main>
 </body>
 </html>

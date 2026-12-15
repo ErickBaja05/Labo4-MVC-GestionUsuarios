@@ -31,20 +31,16 @@ public class GestionUsuarios extends HttpServlet{
 		
 		// SEGUNDO PASO: HABLO CON EL MODELO PARA OBTENER DATOS (SI LOS NECESITO)
 		
-		List personas = Persona.listar();
-		
-		
+		List<Persona> personas = Persona.listar();
+
 		// TERCER PASO: ENVÍO LOS DATOS A LA VISTA
-		
 		request.setAttribute("personas", personas);
-		request.getRequestDispatcher("listar.jsp").forward(request,response);
-		
-		
+		request.getRequestDispatcher("listar.jsp").forward(request, response);
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
+		doGet(request, response);
 	}
 	
 	
