@@ -77,6 +77,27 @@ public class Persona implements Serializable {
 
 	public static List<Persona> listar() {
 		List<Persona> personas = new ArrayList<>();
+		String sql = "SELECT id, cedula, nombre, apellido FROM personas ORDER BY id ASC";
+
+		try {
+			Connection conn = DatabaseConnection.getInstance().getConnection();
+			try (PreparedStatement stmt = conn.prepareStatement(sql);
+					ResultSet rs = stmt.executeQuery()) {
+				while (rs.next()) {
+					Persona persona = new Persona(
+							rs.getInt("id"),
+							rs.getString("cedula"),
+							rs.getString("nombre"),
+							rs.getString("apellido")
+					);
+					personas.add(persona);
+				}
+			}
+		} catch (SQLException e) {
+			System.err.println("Error al listar personas: " + e.getMessage());
+			e.printStackTrace();
+		}
+
 		return personas;
 	}
 
@@ -128,8 +149,22 @@ public class Persona implements Serializable {
 
 	}
 
-	public static void deleteById(Integer id) {
+	public static boolean deleteById(Integer id) {
+		if (id == null || id <= 0) {
+			return false;
+		}
 
+		String sql = "DELETE FROM personas WHERE id = ?";
+		try {
+			Connection conn = DatabaseConnection.getInstance().getConnection();
+			try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+				stmt.setInt(1, id);
+				return stmt.executeUpdate() > 0;
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 }
