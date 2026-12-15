@@ -27,10 +27,10 @@ La aplicación contempla las cuatro operaciones básicas sobre la entidad `Perso
 
 ## Desarrolladores
 
-- **Erick** *(Integrante 1)*
-- **Integrante 2** *(por completar)*
-- **Integrante 3** *(por completar)*
-- **Integrante 4** *(por completar)*
+- **Erick Bajaña** *(Integrante 1)*
+- **Andres Véas** *(por completar)*
+- **Franciel Tipantuña** *(por completar)*
+- **Sabina Zabala** *(por completar)*
 
 ---
 
@@ -99,7 +99,7 @@ cd Labo4-MVC-GestionUsuarios
 
 ### Paso 2: Iniciar el servicio y ejecutar `script.sql`
 
-El archivo `src/main/java/clases/bdd/script.sql` crea la base de datos `gestionPersonas`, la tabla `personas`, el usuario `'user'@'localhost'` con permisos totales sobre esa base e inserta 3 registros de ejemplo.
+El archivo `src/main/java/clases/bdd/script.sql` crea la base de datos `gestionPersonas`, la tabla `personas`, el usuario `'user'@'localhost'` (con contraseña `12345`) con permisos totales sobre esa base e inserta 3 registros de ejemplo.
 
 #### Opción A: Si usas MariaDB
 
@@ -115,9 +115,9 @@ El archivo `src/main/java/clases/bdd/script.sql` crea la base de datos `gestionP
      db.port=3306
      db.name=gestionPersonas
      db.user=user
-     db.password=
+     db.password=12345
      ```
-   - **Solo cambia** `db.port` si instalaste MariaDB en otro puerto (por ejemplo `3307`), o `db.password` si le asignaste una contraseña al usuario `user`.
+   - **Solo cambia** `db.port` si instalaste MariaDB en otro puerto (por ejemplo `3307`), o `db.password` si cambiaste la contraseña del usuario `user`.
 
 #### Opción B: Si usas MySQL de XAMPP
 
@@ -141,7 +141,7 @@ El archivo `src/main/java/clases/bdd/script.sql` crea la base de datos `gestionP
 
 1. Inicia el servicio de **MySQL** en tu sistema operativo (en Windows: *Servicios* -> `MySQL80` o similar; en Linux: `sudo systemctl start mysql`).
 2. Abre **MySQL Workbench**, DBeaver o la consola (`mysql -u root -p`) y ejecuta `src/main/java/clases/bdd/script.sql`.
-   - *Nota:* Si tu instalación de MySQL tiene activada la validación de contraseñas seguras y no te deja crear `'user'@'localhost'` con contraseña vacía `''`, cambia `IDENTIFIED BY ''` por una contraseña (ej. `'1234'`) en `script.sql` antes de ejecutarlo.
+   - *Nota:* Si tu instalación de MySQL tiene activada la validación de contraseñas seguras y no te deja crear `'user'@'localhost'` con la contraseña `12345`, cámbiala por una contraseña más robusta en `script.sql` antes de ejecutarlo y actualiza `db.password` con el mismo valor.
 3. **Qué cambiar obligatoriamente en `src/main/resources/application.properties`:**
    - Cambia `db.driver` y `db.protocol` para usar el driver oficial de MySQL:
      ```properties
@@ -151,9 +151,9 @@ El archivo `src/main/java/clases/bdd/script.sql` crea la base de datos `gestionP
      db.port=3306
      db.name=gestionPersonas
      db.user=user
-     db.password=
+     db.password=12345
      ```
-   - Si pusiste contraseña al usuario `user` (o decides usar `root` con tu propia contraseña), colócala en `db.password=` (y en `db.user=` si cambias de usuario).
+   - Si cambiaste la contraseña del usuario `user` (o decides usar `root` con tu propia contraseña), colócala en `db.password=` (y en `db.user=` si cambias de usuario).
 
 > **Importante:** Cada vez que modifiques `src/main/resources/application.properties`, guarda el archivo y recompila/republica el proyecto en Tomcat para que tome los nuevos valores.
 

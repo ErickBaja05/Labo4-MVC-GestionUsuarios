@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS personas (
   apellido VARCHAR(100) NOT NULL
 );
 
-CREATE USER IF NOT EXISTS 'user'@'localhost' IDENTIFIED BY '';
+CREATE USER IF NOT EXISTS 'user'@'localhost' IDENTIFIED BY '12345';
+ALTER USER 'user'@'localhost' IDENTIFIED BY '12345';
 GRANT ALL PRIVILEGES ON gestionPersonas.* TO 'user'@'localhost';
 FLUSH PRIVILEGES;
 

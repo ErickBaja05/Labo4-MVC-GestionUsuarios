@@ -33,7 +33,7 @@ public class DatabaseConfig {
 		this.port = props.getProperty("db.port", "3306").trim();
 		this.databaseName = props.getProperty("db.name", "gestionPersonas").trim();
 		this.user = props.getProperty("db.user", "user").trim();
-		this.password = props.getProperty("db.password", "");
+		this.password = props.getProperty("db.password", "12345");
 	}
 
 	public static synchronized DatabaseConfig getInstance() {
