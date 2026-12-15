@@ -1,36 +1,59 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eliminar Persona - Gestión de Usuarios</title>
 </head>
 <body>
 
-<h1>Gestión de Usuarios - Eliminar</h1>
+	<header>
+		<h1>Gestión de Usuarios - Eliminar</h1>
+	</header>
 
+	<main>
+		<c:choose>
+			<c:when test="${not empty persona}">
+				<section aria-labelledby="detalle-persona">
+					<h2 id="detalle-persona">Datos de la persona</h2>
+					<dl>
+						<dt>Id</dt>
+						<dd><c:out value="${persona.id}" /></dd>
 
+						<dt>Cédula</dt>
+						<dd><c:out value="${persona.cedula}" /></dd>
 
-	<form method = "POST" action = "EliminarPersona">
+						<dt>Nombre</dt>
+						<dd><c:out value="${persona.nombre}" /></dd>
 
-		<!--  name es el nombre del parámtero que se va a enviar hacia el servlet -->
-		<label for="id">Id:</label> <input type="text" id="id" name="id"
-			value="${persona.id }" readonly> <br>
-		<br> <label for="cedula">Cedula:</label> <input type="text" readonly
-			id="cedula" name="cedula" value="${persona.cedula }"> <br>
-		<br> <label for="nombre">Nombre</label> <input type="text" readonly
-			id="nombre" name="nombre" value="${persona.nombre }"> <br>
-		<br> <label for="apellido">Apellido</label> <input type="text" readonly
-			id="apellido" name="apellido" value="${persona.apellido }"> <br>
-		
-		<p> ¿Estás seguro de que deseas eliminar a esta persona? </p> <br>
-		<input type="submit" value="Confirmar Eliminación"> <br>
-		
+						<dt>Apellido</dt>
+						<dd><c:out value="${persona.apellido}" /></dd>
+					</dl>
+				</section>
 
-	</form>
-	
-	
+				<section aria-labelledby="confirmacion-titulo">
+					<p id="confirmacion-titulo">¿Estás seguro de que deseas eliminar a esta persona?</p>
+					<form method="post" action="EliminarPersona">
+						<input type="hidden" name="id" value="${persona.id}">
+						<button type="submit">Confirmar eliminación</button>
+						<a href="listar">Cancelar</a>
+					</form>
+				</section>
+			</c:when>
+
+			<c:otherwise>
+				<section role="alert">
+					<p><c:out value="${not empty error ? error : 'No se encontró la persona solicitada.'}" /></p>
+					<nav aria-label="Navegación">
+						<a href="listar">Regresar al listado</a>
+					</nav>
+				</section>
+			</c:otherwise>
+		</c:choose>
+	</main>
 
 </body>
 </html>

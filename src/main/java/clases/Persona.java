@@ -113,8 +113,22 @@ public class Persona implements Serializable {
 
 	}
 
-	public static void deleteById(Integer id) {
+	public static boolean deleteById(Integer id) {
+		if (id == null || id <= 0) {
+			return false;
+		}
 
+		String sql = "DELETE FROM personas WHERE id = ?";
+		try {
+			Connection conn = DatabaseConnection.getInstance().getConnection();
+			try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+				stmt.setInt(1, id);
+				return stmt.executeUpdate() > 0;
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 }
