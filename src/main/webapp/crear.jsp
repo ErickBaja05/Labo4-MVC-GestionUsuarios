@@ -25,7 +25,7 @@
 			<form method="post" action="CrearPersona">
 				<div>
 					<label for="cedula">Cédula:</label>
-					<input type="text" id="cedula" name="cedula" value="<c:out value='${persona.cedula}' />" maxlength="20" inputmode="numeric" required>
+					<input type="text" id="cedula" name="cedula" value="<c:out value='${persona.cedula}' />" maxlength="10" pattern="[0-9]{1,10}" inputmode="numeric" title="La cédula debe contener solo números (máximo 10 dígitos)." required>
 				</div>
 
 				<div>

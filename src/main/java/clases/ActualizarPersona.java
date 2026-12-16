@@ -64,8 +64,15 @@ public class ActualizarPersona extends HttpServlet {
 			return;
 		}
 
-		if (cedula.length() > 20 || nombre.length() > 100 || apellido.length() > 100) {
-			request.setAttribute("error", "Uno o más campos superan la longitud máxima permitida.");
+		if (!cedula.matches("\\d{1,10}")) {
+			request.setAttribute("error", "La cédula debe contener solo números y tener máximo 10 dígitos.");
+			request.setAttribute("persona", persona);
+			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
+			return;
+		}
+
+		if (nombre.length() > 100 || apellido.length() > 100) {
+			request.setAttribute("error", "El nombre y el apellido no pueden superar los 100 caracteres.");
 			request.setAttribute("persona", persona);
 			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
 			return;
