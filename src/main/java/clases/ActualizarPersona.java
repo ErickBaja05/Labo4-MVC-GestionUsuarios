@@ -21,7 +21,7 @@ public class ActualizarPersona extends HttpServlet {
 		// EN LOS SERVLETS, COMO SON EL CONTROLADOR, SE ENCARGA DE LA LÓGICA DE CONTROL
 
 		// PRIMER PASO: OBTENER LOS PARÁMETROS DE LA PETICIÓN (SI HAY)
-		Integer id = parseId(request.getParameter("id")); // OBTIENE TODO EN CADENA DE TEXTO
+		Integer id = Persona.parsearId(request.getParameter("id")); // OBTIENE TODO EN CADENA DE TEXTO
 		if (id == null) {
 			response.sendRedirect("listar");
 			return;
@@ -45,59 +45,37 @@ public class ActualizarPersona extends HttpServlet {
 		request.setCharacterEncoding("UTF-8");
 
 		// OBTENER PARAMETROS, SI LO NECESITO
-		Integer id = parseId(request.getParameter("id"));
+		Integer id = Persona.parsearId(request.getParameter("id"));
 		if (id == null) {
 			response.sendRedirect("listar");
 			return;
 		}
 
-		String cedula = trimParam(request.getParameter("cedula"));
-		String nombre = trimParam(request.getParameter("nombre"));
-		String apellido = trimParam(request.getParameter("apellido"));
+		String cedula = Persona.limpiarTexto(request.getParameter("cedula"));
+		String nombre = Persona.limpiarTexto(request.getParameter("nombre"));
+		String apellido = Persona.limpiarTexto(request.getParameter("apellido"));
 
 		Persona persona = new Persona(id, cedula, nombre, apellido);
 
-		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
-			request.setAttribute("error", "Todos los campos (cédula, nombre y apellido) son obligatorios.");
-			request.setAttribute("persona", persona);
-			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
-			return;
-		}
-
-		if (!cedula.matches("\\d{1,10}")) {
-			request.setAttribute("error", "La cédula debe contener solo números y tener máximo 10 dígitos.");
-			request.setAttribute("persona", persona);
-			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
-			return;
-		}
-
-		if (nombre.length() > 100 || apellido.length() > 100) {
-			request.setAttribute("error", "El nombre y el apellido no pueden superar los 100 caracteres.");
+		String error = Persona.validarDatos(persona);
+		if (error != null) {
+			request.setAttribute("error", error);
 			request.setAttribute("persona", persona);
 			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
 			return;
 		}
 
 		// HABLO EL MODELO PARA TRABAJAR CON LOS DATOS
-		Persona.update(persona);
+		boolean actualizado = Persona.update(persona);
+		if (!actualizado) {
+			request.setAttribute("error", "No se pudo actualizar la persona o el registro ya no existe.");
+			request.setAttribute("persona", persona);
+			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
+			return;
+		}
 
 		// ENVIO LOS DATOS A LA VISTA
 		response.sendRedirect("listar");
 	}
 
-	private Integer parseId(String rawId) {
-		if (rawId == null || rawId.isBlank()) {
-			return null;
-		}
-		try {
-			int id = Integer.parseInt(rawId.trim());
-			return id > 0 ? id : null;
-		} catch (NumberFormatException e) {
-			return null;
-		}
-	}
-
-	private String trimParam(String value) {
-		return value == null ? "" : value.trim();
-	}
 }

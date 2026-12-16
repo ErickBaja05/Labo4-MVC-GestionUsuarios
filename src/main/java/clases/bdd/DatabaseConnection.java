@@ -24,7 +24,9 @@ public class DatabaseConnection {
 	}
 
 	public static synchronized DatabaseConnection getInstance() throws SQLException {
-		if (instance == null || instance.getConnection() == null || instance.getConnection().isClosed()) {
+		if (instance == null || instance.getConnection() == null
+				|| instance.getConnection().isClosed()
+				|| !instance.getConnection().isValid(2)) {
 			instance = new DatabaseConnection();
 		}
 		return instance;
