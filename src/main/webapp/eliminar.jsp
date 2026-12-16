@@ -39,7 +39,7 @@
 					<form method="post" action="EliminarPersona">
 						<input type="hidden" name="id" value="${persona.id}">
 						<button type="submit">Confirmar eliminación</button>
-						<a href="listar">Cancelar</a>
+						<a href="listar">Volver al listado</a>
 					</form>
 				</section>
 			</c:when>
@@ -48,7 +48,7 @@
 				<section role="alert">
 					<p><c:out value="${not empty error ? error : 'No se encontró la persona solicitada.'}" /></p>
 					<nav aria-label="Navegación">
-						<a href="listar">Regresar al listado</a>
+						<a href="listar">Volver al listado</a>
 					</nav>
 				</section>
 			</c:otherwise>

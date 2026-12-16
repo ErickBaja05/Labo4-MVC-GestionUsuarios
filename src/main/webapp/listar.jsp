@@ -40,10 +40,10 @@
 						<c:otherwise>
 							<c:forEach items="${personas}" var="p">
 								<tr>
-									<td>${p.id}</td>
-									<td>${p.cedula}</td>
-									<td>${p.nombre}</td>
-									<td>${p.apellido}</td>
+									<td><c:out value="${p.id}" /></td>
+									<td><c:out value="${p.cedula}" /></td>
+									<td><c:out value="${p.nombre}" /></td>
+									<td><c:out value="${p.apellido}" /></td>
 									<!-- LE TENGO QUE LLAMAR AL SERVLET -->
 									<td>
 										<a href="ActualizarPersona?id=${p.id}">Editar</a> |

@@ -64,6 +64,13 @@ public class ActualizarPersona extends HttpServlet {
 			return;
 		}
 
+		if (cedula.length() > 20 || nombre.length() > 100 || apellido.length() > 100) {
+			request.setAttribute("error", "Uno o más campos superan la longitud máxima permitida.");
+			request.setAttribute("persona", persona);
+			request.getRequestDispatcher("actualizar.jsp").forward(request, response);
+			return;
+		}
+
 		// HABLO EL MODELO PARA TRABAJAR CON LOS DATOS
 		Persona.update(persona);
 
@@ -76,7 +83,8 @@ public class ActualizarPersona extends HttpServlet {
 			return null;
 		}
 		try {
-			return Integer.parseInt(rawId.trim());
+			int id = Integer.parseInt(rawId.trim());
+			return id > 0 ? id : null;
 		} catch (NumberFormatException e) {
 			return null;
 		}
