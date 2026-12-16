@@ -7,52 +7,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eliminar Persona - Gestión de Usuarios</title>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-	<header>
-		<h1>Gestión de Usuarios - Eliminar</h1>
-	</header>
+	<main class="container">
+		<section class="card">
+			<header class="page-header">
+				<span class="badge badge-danger">Eliminar registro</span>
+				<h1>Gestión de Usuarios - Eliminar</h1>
+			</header>
 
-	<main>
-		<c:choose>
-			<c:when test="${not empty persona}">
-				<section aria-labelledby="detalle-persona">
-					<h2 id="detalle-persona">Datos de la persona</h2>
-					<dl>
-						<dt>Id</dt>
-						<dd><c:out value="${persona.id}" /></dd>
+			<c:choose>
+				<c:when test="${not empty persona}">
+					<section class="detail-box" aria-labelledby="detalle-persona">
+						<h2 id="detalle-persona">Datos de la persona</h2>
+						<dl class="detail-list">
+							<dt>Id</dt>
+							<dd><c:out value="${persona.id}" /></dd>
 
-						<dt>Cédula</dt>
-						<dd><c:out value="${persona.cedula}" /></dd>
+							<dt>Cédula</dt>
+							<dd><c:out value="${persona.cedula}" /></dd>
 
-						<dt>Nombre</dt>
-						<dd><c:out value="${persona.nombre}" /></dd>
+							<dt>Nombre</dt>
+							<dd><c:out value="${persona.nombre}" /></dd>
 
-						<dt>Apellido</dt>
-						<dd><c:out value="${persona.apellido}" /></dd>
-					</dl>
-				</section>
+							<dt>Apellido</dt>
+							<dd><c:out value="${persona.apellido}" /></dd>
+						</dl>
+					</section>
 
-				<section aria-labelledby="confirmacion-titulo">
-					<p id="confirmacion-titulo">¿Estás seguro de que deseas eliminar a esta persona?</p>
-					<form method="post" action="EliminarPersona">
+					<div class="alert alert-warning" aria-labelledby="confirmacion-titulo">
+						<p id="confirmacion-titulo">¿Estás seguro de que deseas eliminar a esta persona?</p>
+					</div>
+
+					<form method="post" action="EliminarPersona" class="form-actions">
 						<input type="hidden" name="id" value="${persona.id}">
-						<button type="submit">Confirmar eliminación</button>
-						<a href="listar">Volver al listado</a>
+						<button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+						<a href="listar" class="btn btn-secondary">Volver al listado</a>
 					</form>
-				</section>
-			</c:when>
+				</c:when>
 
-			<c:otherwise>
-				<section role="alert">
-					<p><c:out value="${not empty error ? error : 'No se encontró la persona solicitada.'}" /></p>
-					<nav aria-label="Navegación">
-						<a href="listar">Volver al listado</a>
+				<c:otherwise>
+					<div class="alert alert-error" role="alert">
+						<p><c:out value="${not empty error ? error : 'No se encontró la persona solicitada.'}" /></p>
+					</div>
+					<nav class="form-actions" aria-label="Navegación">
+						<a href="listar" class="btn btn-secondary">Volver al listado</a>
 					</nav>
-				</section>
-			</c:otherwise>
-		</c:choose>
+				</c:otherwise>
+			</c:choose>
+		</section>
 	</main>
 
 </body>

@@ -11,50 +11,57 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-	<main class="container">
+	<main class="container container-wide">
 		<section class="card">
-			<h1>Gestión de Usuarios - Listar</h1>
+			<header class="page-header">
+				<span class="badge">Listado general</span>
+				<h1>Gestión de Usuarios - Listar</h1>
+				<p class="subtitle">Consulta, registra, edita o elimina personas registradas en el sistema.</p>
+			</header>
 
-			<p>
-				<a href="index.html">Regresar al inicio</a> |
-				<a href="CrearPersona">Nueva Persona</a>
-			</p>
+			<nav class="toolbar" aria-label="Acciones del listado">
+				<a href="index.html" class="btn btn-secondary">Regresar al inicio</a>
+				<a href="CrearPersona" class="btn btn-primary">+ Nueva Persona</a>
+			</nav>
 
-			<table>
-				<thead>
-					<tr>
-						<th>Id</th>
-						<th>Cédula</th>
-						<th>Nombre</th>
-						<th>Apellido</th>
-						<th>Acciones</th>
-					</tr>
-				</thead>
-				<tbody>
-					<c:choose>
-						<c:when test="${empty personas}">
-							<tr>
-								<td colspan="5">No hay personas registradas.</td>
-							</tr>
-						</c:when>
-						<c:otherwise>
-							<c:forEach items="${personas}" var="p">
+			<div class="table-responsive">
+				<table>
+					<thead>
+						<tr>
+							<th>Id</th>
+							<th>Cédula</th>
+							<th>Nombre</th>
+							<th>Apellido</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody>
+						<c:choose>
+							<c:when test="${empty personas}">
 								<tr>
-									<td><c:out value="${p.id}" /></td>
-									<td><c:out value="${p.cedula}" /></td>
-									<td><c:out value="${p.nombre}" /></td>
-									<td><c:out value="${p.apellido}" /></td>
-									<!-- LE TENGO QUE LLAMAR AL SERVLET -->
-									<td>
-										<a href="ActualizarPersona?id=${p.id}">Editar</a> |
-										<a href="EliminarPersona?id=${p.id}">Eliminar</a>
-									</td>
+									<td colspan="5" class="empty-state">No hay personas registradas.</td>
 								</tr>
-							</c:forEach>
-						</c:otherwise>
-					</c:choose>
-				</tbody>
-			</table>
+							</c:when>
+							<c:otherwise>
+								<c:forEach items="${personas}" var="p">
+									<tr>
+										<td><c:out value="${p.id}" /></td>
+										<td><c:out value="${p.cedula}" /></td>
+										<td><c:out value="${p.nombre}" /></td>
+										<td><c:out value="${p.apellido}" /></td>
+										<td>
+											<div class="table-actions">
+												<a href="ActualizarPersona?id=${p.id}" class="action-link action-edit">Editar</a>
+												<a href="EliminarPersona?id=${p.id}" class="action-link action-delete">Eliminar</a>
+											</div>
+										</td>
+									</tr>
+								</c:forEach>
+							</c:otherwise>
+						</c:choose>
+					</tbody>
+				</table>
+			</div>
 		</section>
 	</main>
 </body>
