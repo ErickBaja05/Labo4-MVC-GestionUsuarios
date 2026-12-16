@@ -134,7 +134,8 @@ public class Persona implements Serializable {
 		String cedula = p.getCedula().trim();
 		String nombre = p.getNombre().trim();
 		String apellido = p.getApellido().trim();
-		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
+		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()
+				|| !cedula.matches("\\d{1,10}") || nombre.length() > 100 || apellido.length() > 100) {
 			return;
 		}
 		String sql = "UPDATE personas SET cedula = ?, nombre = ?, apellido = ? WHERE id = ?";
@@ -159,7 +160,8 @@ public class Persona implements Serializable {
 		String cedula = p.getCedula().trim();
 		String nombre = p.getNombre().trim();
 		String apellido = p.getApellido().trim();
-		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
+		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()
+				|| !cedula.matches("\\d{1,10}") || nombre.length() > 100 || apellido.length() > 100) {
 			return false;
 		}
 
