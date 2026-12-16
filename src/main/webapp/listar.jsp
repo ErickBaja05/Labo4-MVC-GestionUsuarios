@@ -45,11 +45,11 @@
 							<c:otherwise>
 								<c:forEach items="${personas}" var="p">
 									<tr>
-										<td><c:out value="${p.id}" /></td>
-										<td><c:out value="${p.cedula}" /></td>
-										<td><c:out value="${p.nombre}" /></td>
-										<td><c:out value="${p.apellido}" /></td>
-										<td>
+										<td data-label="Id"><c:out value="${p.id}" /></td>
+										<td data-label="Cédula"><c:out value="${p.cedula}" /></td>
+										<td data-label="Nombre"><c:out value="${p.nombre}" /></td>
+										<td data-label="Apellido"><c:out value="${p.apellido}" /></td>
+										<td data-label="Acciones" class="cell-actions">
 											<div class="table-actions">
 												<a href="ActualizarPersona?id=${p.id}" class="action-link action-edit">Editar</a>
 												<a href="EliminarPersona?id=${p.id}" class="action-link action-delete">Eliminar</a>
