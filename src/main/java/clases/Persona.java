@@ -145,8 +145,30 @@ public class Persona implements Serializable {
 		}
 	}
 
-	public static void create(Persona p) {
+	public static boolean create(Persona p) {
+		if (p == null || p.getCedula() == null || p.getNombre() == null || p.getApellido() == null) {
+			return false;
+		}
+		String cedula = p.getCedula().trim();
+		String nombre = p.getNombre().trim();
+		String apellido = p.getApellido().trim();
+		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
+			return false;
+		}
 
+		String sql = "INSERT INTO personas (cedula, nombre, apellido) VALUES (?, ?, ?)";
+		try {
+			Connection conn = DatabaseConnection.getInstance().getConnection();
+			try (PreparedStatement ps = conn.prepareStatement(sql)) {
+				ps.setString(1, cedula);
+				ps.setString(2, nombre);
+				ps.setString(3, apellido);
+				return ps.executeUpdate() > 0;
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 	public static boolean deleteById(Integer id) {
