@@ -14,6 +14,7 @@ public class Persona implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private static final String CEDULA_REGEX = "\\d{1,10}";
+	private static final String NOMBRE_REGEX = "[\\p{L}]+(\\s+[\\p{L}]+)*";
 	private static final int MAX_TEXT_LENGTH = 100;
 
 	private Integer id;
@@ -78,7 +79,27 @@ public class Persona implements Serializable {
 	}
 
 	public static String limpiarTexto(String valor) {
-		return valor == null ? "" : valor.trim();
+		return valor == null ? "" : valor.trim().replaceAll("\\s+", " ");
+	}
+
+	public static String capitalizarTexto(String valor) {
+		String limpio = limpiarTexto(valor);
+		if (limpio.isEmpty()) {
+			return "";
+		}
+		String[] palabras = limpio.split(" ");
+		StringBuilder resultado = new StringBuilder();
+		for (int i = 0; i < palabras.length; i++) {
+			if (i > 0) {
+				resultado.append(' ');
+			}
+			String palabra = palabras[i];
+			resultado.append(Character.toUpperCase(palabra.charAt(0)));
+			if (palabra.length() > 1) {
+				resultado.append(palabra.substring(1).toLowerCase());
+			}
+		}
+		return resultado.toString();
 	}
 
 	public static Integer parsearId(String rawId) {
@@ -111,7 +132,64 @@ public class Persona implements Serializable {
 		if (nombreLimpio.length() > MAX_TEXT_LENGTH || apellidoLimpio.length() > MAX_TEXT_LENGTH) {
 			return "El nombre y el apellido no pueden superar los 100 caracteres.";
 		}
+		if (!nombreLimpio.matches(NOMBRE_REGEX) || !apellidoLimpio.matches(NOMBRE_REGEX)) {
+			return "El nombre y el apellido solo deben contener letras y espacios.";
+		}
+		if (existeCedula(cedulaLimpia, p.getId())) {
+			return "Ya existe una persona registrada con la cédula " + cedulaLimpia + ".";
+		}
+		if (existeNombreCompleto(nombreLimpio, apellidoLimpio, p.getId())) {
+			return "Ya existe una persona registrada con ese nombre y apellido.";
+		}
 		return null;
+	}
+
+	private static boolean existeRegistro(String whereClause, Integer excludeId, String... params) {
+		StringBuilder sql = new StringBuilder("SELECT 1 FROM personas WHERE ").append(whereClause);
+		if (excludeId != null && excludeId > 0) {
+			sql.append(" AND id <> ?");
+		}
+		sql.append(" LIMIT 1");
+
+		try {
+			Connection conn = DatabaseConnection.getInstance().getConnection();
+			try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+				int index = 1;
+				for (String param : params) {
+					ps.setString(index++, param);
+				}
+				if (excludeId != null && excludeId > 0) {
+					ps.setInt(index, excludeId);
+				}
+				try (ResultSet rs = ps.executeQuery()) {
+					return rs.next();
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public static boolean existeCedula(String cedula, Integer excludeId) {
+		String cedulaLimpia = limpiarTexto(cedula);
+		if (cedulaLimpia.isEmpty()) {
+			return false;
+		}
+		return existeRegistro("cedula = ?", excludeId, cedulaLimpia);
+	}
+
+	public static boolean existeNombreCompleto(String nombre, String apellido, Integer excludeId) {
+		String nombreLimpio = limpiarTexto(nombre);
+		String apellidoLimpio = limpiarTexto(apellido);
+		if (nombreLimpio.isEmpty() || apellidoLimpio.isEmpty()) {
+			return false;
+		}
+		return existeRegistro(
+				"LOWER(TRIM(nombre)) = LOWER(?) AND LOWER(TRIM(apellido)) = LOWER(?)",
+				excludeId,
+				nombreLimpio,
+				apellidoLimpio);
 	}
 
 	private static Persona mapResultSet(ResultSet rs) throws SQLException {
@@ -173,8 +251,8 @@ public class Persona implements Serializable {
 			Connection conn = DatabaseConnection.getInstance().getConnection();
 			try (PreparedStatement ps = conn.prepareStatement(sql)) {
 				ps.setString(1, limpiarTexto(p.getCedula()));
-				ps.setString(2, limpiarTexto(p.getNombre()));
-				ps.setString(3, limpiarTexto(p.getApellido()));
+				ps.setString(2, capitalizarTexto(p.getNombre()));
+				ps.setString(3, capitalizarTexto(p.getApellido()));
 				ps.setInt(4, p.getId());
 				return ps.executeUpdate() > 0;
 			}
@@ -194,8 +272,8 @@ public class Persona implements Serializable {
 			Connection conn = DatabaseConnection.getInstance().getConnection();
 			try (PreparedStatement ps = conn.prepareStatement(sql)) {
 				ps.setString(1, limpiarTexto(p.getCedula()));
-				ps.setString(2, limpiarTexto(p.getNombre()));
-				ps.setString(3, limpiarTexto(p.getApellido()));
+				ps.setString(2, capitalizarTexto(p.getNombre()));
+				ps.setString(3, capitalizarTexto(p.getApellido()));
 				return ps.executeUpdate() > 0;
 			}
 		} catch (SQLException e) {

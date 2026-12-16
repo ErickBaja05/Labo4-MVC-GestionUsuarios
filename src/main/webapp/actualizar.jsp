@@ -39,12 +39,12 @@
 
 				<div class="form-group">
 					<label for="nombre">Nombre</label>
-					<input type="text" id="nombre" name="nombre" value="<c:out value='${persona.nombre}' />" maxlength="100" required>
+					<input type="text" id="nombre" name="nombre" value="<c:out value='${persona.nombre}' />" maxlength="100" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(\s+[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*" title="Solo se permiten letras y espacios." required>
 				</div>
 
 				<div class="form-group">
 					<label for="apellido">Apellido</label>
-					<input type="text" id="apellido" name="apellido" value="<c:out value='${persona.apellido}' />" maxlength="100" required>
+					<input type="text" id="apellido" name="apellido" value="<c:out value='${persona.apellido}' />" maxlength="100" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(\s+[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*" title="Solo se permiten letras y espacios." required>
 				</div>
 
 				<div class="form-actions">

@@ -6,7 +6,7 @@ USE gestionPersonas;
 
 CREATE TABLE IF NOT EXISTS personas (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  cedula VARCHAR(10) NOT NULL,
+  cedula VARCHAR(10) NOT NULL UNIQUE,
   nombre VARCHAR(100) NOT NULL,
   apellido VARCHAR(100) NOT NULL
 );

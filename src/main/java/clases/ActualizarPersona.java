@@ -52,8 +52,8 @@ public class ActualizarPersona extends HttpServlet {
 		}
 
 		String cedula = Persona.limpiarTexto(request.getParameter("cedula"));
-		String nombre = Persona.limpiarTexto(request.getParameter("nombre"));
-		String apellido = Persona.limpiarTexto(request.getParameter("apellido"));
+		String nombre = Persona.capitalizarTexto(request.getParameter("nombre"));
+		String apellido = Persona.capitalizarTexto(request.getParameter("apellido"));
 
 		Persona persona = new Persona(id, cedula, nombre, apellido);
 
