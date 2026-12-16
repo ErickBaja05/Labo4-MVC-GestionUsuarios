@@ -40,7 +40,7 @@
 
 				<div>
 					<button type="submit">Guardar</button>
-					<a href="listar">Cancelar</a>
+					<a href="listar">Volver al listado</a>
 				</div>
 			</form>
 		</section>

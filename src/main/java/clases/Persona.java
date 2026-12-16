@@ -102,7 +102,7 @@ public class Persona implements Serializable {
 	}
 
 	public static Persona getById(Integer id) {
-		if (id == null) {
+		if (id == null || id <= 0) {
 			return null;
 		}
 		String sql = "SELECT id, cedula, nombre, apellido FROM personas WHERE id = ?";
@@ -127,16 +127,23 @@ public class Persona implements Serializable {
 	}
 
 	public static void update(Persona p) {
-		if (p == null || p.getId() == null) {
+		if (p == null || p.getId() == null || p.getId() <= 0
+				|| p.getCedula() == null || p.getNombre() == null || p.getApellido() == null) {
+			return;
+		}
+		String cedula = p.getCedula().trim();
+		String nombre = p.getNombre().trim();
+		String apellido = p.getApellido().trim();
+		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
 			return;
 		}
 		String sql = "UPDATE personas SET cedula = ?, nombre = ?, apellido = ? WHERE id = ?";
 		try {
 			Connection conn = DatabaseConnection.getInstance().getConnection();
 			try (PreparedStatement ps = conn.prepareStatement(sql)) {
-				ps.setString(1, p.getCedula());
-				ps.setString(2, p.getNombre());
-				ps.setString(3, p.getApellido());
+				ps.setString(1, cedula);
+				ps.setString(2, nombre);
+				ps.setString(3, apellido);
 				ps.setInt(4, p.getId());
 				ps.executeUpdate();
 			}
