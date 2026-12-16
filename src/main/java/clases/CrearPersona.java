@@ -22,28 +22,15 @@ public class CrearPersona extends HttpServlet {
 			throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
 
-		String cedula = trimParam(request.getParameter("cedula"));
-		String nombre = trimParam(request.getParameter("nombre"));
-		String apellido = trimParam(request.getParameter("apellido"));
+		String cedula = Persona.limpiarTexto(request.getParameter("cedula"));
+		String nombre = Persona.limpiarTexto(request.getParameter("nombre"));
+		String apellido = Persona.limpiarTexto(request.getParameter("apellido"));
 
 		Persona persona = new Persona(cedula, nombre, apellido);
 
-		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
-			request.setAttribute("error", "Todos los campos (cédula, nombre y apellido) son obligatorios.");
-			request.setAttribute("persona", persona);
-			request.getRequestDispatcher("crear.jsp").forward(request, response);
-			return;
-		}
-
-		if (!cedula.matches("\\d{1,10}")) {
-			request.setAttribute("error", "La cédula debe contener solo números y tener máximo 10 dígitos.");
-			request.setAttribute("persona", persona);
-			request.getRequestDispatcher("crear.jsp").forward(request, response);
-			return;
-		}
-
-		if (nombre.length() > 100 || apellido.length() > 100) {
-			request.setAttribute("error", "El nombre y el apellido no pueden superar los 100 caracteres.");
+		String error = Persona.validarDatos(persona);
+		if (error != null) {
+			request.setAttribute("error", error);
 			request.setAttribute("persona", persona);
 			request.getRequestDispatcher("crear.jsp").forward(request, response);
 			return;
@@ -58,10 +45,6 @@ public class CrearPersona extends HttpServlet {
 		}
 
 		response.sendRedirect("listar");
-	}
-
-	private String trimParam(String value) {
-		return value == null ? "" : value.trim();
 	}
 
 }

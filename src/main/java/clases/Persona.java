@@ -13,6 +13,8 @@ import clases.bdd.DatabaseConnection;
 public class Persona implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	private static final String CEDULA_REGEX = "\\d{1,10}";
+	private static final int MAX_TEXT_LENGTH = 100;
 
 	private Integer id;
 	private String cedula;
@@ -26,6 +28,13 @@ public class Persona implements Serializable {
 	public Persona(Integer id, String cedula, String nombre, String apellido) {
 		super();
 		this.id = id;
+		this.cedula = cedula;
+		this.nombre = nombre;
+		this.apellido = apellido;
+	}
+
+	public Persona(String cedula, String nombre, String apellido) {
+		super();
 		this.cedula = cedula;
 		this.nombre = nombre;
 		this.apellido = apellido;
@@ -63,16 +72,54 @@ public class Persona implements Serializable {
 		this.apellido = apellido;
 	}
 
-	public Persona(String cedula, String nombre, String apellido) {
-		super();
-		this.cedula = cedula;
-		this.nombre = nombre;
-		this.apellido = apellido;
-	}
-
 	@Override
 	public String toString() {
 		return "Persona [id=" + id + ", cedula=" + cedula + ", nombre=" + nombre + ", apellido=" + apellido + "]";
+	}
+
+	public static String limpiarTexto(String valor) {
+		return valor == null ? "" : valor.trim();
+	}
+
+	public static Integer parsearId(String rawId) {
+		if (rawId == null || rawId.isBlank()) {
+			return null;
+		}
+		try {
+			int parsedId = Integer.parseInt(rawId.trim());
+			return parsedId > 0 ? parsedId : null;
+		} catch (NumberFormatException e) {
+			return null;
+		}
+	}
+
+	public static String validarDatos(Persona p) {
+		if (p == null) {
+			return "Los datos de la persona son obligatorios.";
+		}
+
+		String cedulaLimpia = limpiarTexto(p.getCedula());
+		String nombreLimpio = limpiarTexto(p.getNombre());
+		String apellidoLimpio = limpiarTexto(p.getApellido());
+
+		if (cedulaLimpia.isEmpty() || nombreLimpio.isEmpty() || apellidoLimpio.isEmpty()) {
+			return "Todos los campos (cédula, nombre y apellido) son obligatorios.";
+		}
+		if (!cedulaLimpia.matches(CEDULA_REGEX)) {
+			return "La cédula debe contener solo números y tener máximo 10 dígitos.";
+		}
+		if (nombreLimpio.length() > MAX_TEXT_LENGTH || apellidoLimpio.length() > MAX_TEXT_LENGTH) {
+			return "El nombre y el apellido no pueden superar los 100 caracteres.";
+		}
+		return null;
+	}
+
+	private static Persona mapResultSet(ResultSet rs) throws SQLException {
+		return new Persona(
+				rs.getInt("id"),
+				rs.getString("cedula"),
+				rs.getString("nombre"),
+				rs.getString("apellido"));
 	}
 
 	public static List<Persona> listar() {
@@ -84,13 +131,7 @@ public class Persona implements Serializable {
 			try (PreparedStatement stmt = conn.prepareStatement(sql);
 					ResultSet rs = stmt.executeQuery()) {
 				while (rs.next()) {
-					Persona persona = new Persona(
-							rs.getInt("id"),
-							rs.getString("cedula"),
-							rs.getString("nombre"),
-							rs.getString("apellido")
-					);
-					personas.add(persona);
+					personas.add(mapResultSet(rs));
 				}
 			}
 		} catch (SQLException e) {
@@ -112,11 +153,7 @@ public class Persona implements Serializable {
 				ps.setInt(1, id);
 				try (ResultSet rs = ps.executeQuery()) {
 					if (rs.next()) {
-						return new Persona(
-								rs.getInt("id"),
-								rs.getString("cedula"),
-								rs.getString("nombre"),
-								rs.getString("apellido"));
+						return mapResultSet(rs);
 					}
 				}
 			}
@@ -126,42 +163,29 @@ public class Persona implements Serializable {
 		return null;
 	}
 
-	public static void update(Persona p) {
-		if (p == null || p.getId() == null || p.getId() <= 0
-				|| p.getCedula() == null || p.getNombre() == null || p.getApellido() == null) {
-			return;
+	public static boolean update(Persona p) {
+		if (p == null || p.getId() == null || p.getId() <= 0 || validarDatos(p) != null) {
+			return false;
 		}
-		String cedula = p.getCedula().trim();
-		String nombre = p.getNombre().trim();
-		String apellido = p.getApellido().trim();
-		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()
-				|| !cedula.matches("\\d{1,10}") || nombre.length() > 100 || apellido.length() > 100) {
-			return;
-		}
+
 		String sql = "UPDATE personas SET cedula = ?, nombre = ?, apellido = ? WHERE id = ?";
 		try {
 			Connection conn = DatabaseConnection.getInstance().getConnection();
 			try (PreparedStatement ps = conn.prepareStatement(sql)) {
-				ps.setString(1, cedula);
-				ps.setString(2, nombre);
-				ps.setString(3, apellido);
+				ps.setString(1, limpiarTexto(p.getCedula()));
+				ps.setString(2, limpiarTexto(p.getNombre()));
+				ps.setString(3, limpiarTexto(p.getApellido()));
 				ps.setInt(4, p.getId());
-				ps.executeUpdate();
+				return ps.executeUpdate() > 0;
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
+			return false;
 		}
 	}
 
 	public static boolean create(Persona p) {
-		if (p == null || p.getCedula() == null || p.getNombre() == null || p.getApellido() == null) {
-			return false;
-		}
-		String cedula = p.getCedula().trim();
-		String nombre = p.getNombre().trim();
-		String apellido = p.getApellido().trim();
-		if (cedula.isEmpty() || nombre.isEmpty() || apellido.isEmpty()
-				|| !cedula.matches("\\d{1,10}") || nombre.length() > 100 || apellido.length() > 100) {
+		if (validarDatos(p) != null) {
 			return false;
 		}
 
@@ -169,9 +193,9 @@ public class Persona implements Serializable {
 		try {
 			Connection conn = DatabaseConnection.getInstance().getConnection();
 			try (PreparedStatement ps = conn.prepareStatement(sql)) {
-				ps.setString(1, cedula);
-				ps.setString(2, nombre);
-				ps.setString(3, apellido);
+				ps.setString(1, limpiarTexto(p.getCedula()));
+				ps.setString(2, limpiarTexto(p.getNombre()));
+				ps.setString(3, limpiarTexto(p.getApellido()));
 				return ps.executeUpdate() > 0;
 			}
 		} catch (SQLException e) {

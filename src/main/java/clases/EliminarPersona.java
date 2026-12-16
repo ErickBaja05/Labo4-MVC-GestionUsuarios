@@ -14,7 +14,7 @@ public class EliminarPersona extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		Integer id = parseId(request.getParameter("id"));
+		Integer id = Persona.parsearId(request.getParameter("id"));
 		if (id == null) {
 			request.setAttribute("error", "El identificador proporcionado no es válido.");
 			request.getRequestDispatcher("eliminar.jsp").forward(request, response);
@@ -34,7 +34,7 @@ public class EliminarPersona extends HttpServlet {
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		Integer id = parseId(request.getParameter("id"));
+		Integer id = Persona.parsearId(request.getParameter("id"));
 		if (id == null) {
 			request.setAttribute("error", "El identificador proporcionado no es válido.");
 			request.getRequestDispatcher("eliminar.jsp").forward(request, response);
@@ -49,18 +49,6 @@ public class EliminarPersona extends HttpServlet {
 		}
 
 		response.sendRedirect("listar");
-	}
-
-	private Integer parseId(String rawId) {
-		if (rawId == null || rawId.isBlank()) {
-			return null;
-		}
-		try {
-			int id = Integer.parseInt(rawId.trim());
-			return id > 0 ? id : null;
-		} catch (NumberFormatException e) {
-			return null;
-		}
 	}
 
 }
