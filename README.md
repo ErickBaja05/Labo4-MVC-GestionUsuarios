@@ -16,7 +16,7 @@ Este proyecto tiene como objetivo practicar los fundamentos del desarrollo web e
 
 La aplicación contempla las cuatro operaciones básicas sobre la entidad `Persona` (`id`, `cedula`, `nombre`, `apellido`):
 
-- **Crear (`Create`)**: formulario y servlet dedicado para registrar una nueva persona en la base de datos *(pendiente de agregar `CrearPersona.java` y `crear.jsp`)*.
+- **Crear (`Create`)**: formulario y servlet dedicado para registrar una nueva persona en la base de datos (`CrearPersona.java` -> `crear.jsp`).
 - **Listar (`Read`)**: consulta y visualización de todas las personas registradas (`GestionUsuarios.java` -> `listar.jsp`).
 - **Actualizar (`Update`)**: carga de datos existentes por `id` y guardado de modificaciones (`ActualizarPersona.java` -> `actualizar.jsp`).
 - **Eliminar (`Delete`)**: confirmación y eliminación de un registro por `id` (`EliminarPersona.java` -> `eliminar.jsp`).
@@ -25,12 +25,29 @@ La aplicación contempla las cuatro operaciones básicas sobre la entidad `Perso
 
 ---
 
+### Rutas y validaciones
+
+| Ruta | Métodos | Descripción |
+| --- | --- | --- |
+| `/` (`index.html`) | `GET` | Página de inicio con integrantes y acceso al listado |
+| `/listar` | `GET`, `POST` | Consulta y muestra todas las personas registradas |
+| `/CrearPersona` | `GET`, `POST` | Muestra el formulario y registra una nueva persona |
+| `/ActualizarPersona` | `GET`, `POST` | Carga los datos por `id` y guarda las modificaciones |
+| `/EliminarPersona` | `GET`, `POST` | Muestra confirmación por `id` y elimina el registro |
+
+- Todos los campos (`cedula`, `nombre`, `apellido`) son obligatorios.
+- `cedula`: solo dígitos numéricos, máximo **10 caracteres**.
+- `nombre` y `apellido`: máximo **100 caracteres**.
+- Diseño responsive web-first con tabla adaptable a tarjetas en pantallas pequeñas.
+
+---
+
 ## Desarrolladores
 
-- **Erick Bajaña** *(Integrante 1)*
-- **Andres Véas** *(por completar)*
-- **Franciel Tipantuña** *(por completar)*
-- **Sabina Zabala** *(por completar)*
+- **Erick Bajaña** *(Configuración JDBC, base de datos, eliminación y estilos base)*
+- **Andrés Veas** *(Listado de personas)*
+- **Franciel Tipantuña** *(Creación de personas, mejoras responsive, refactor CRUD y documentación)*
+- **Sabina Zabala** *(Actualización de personas)*
 
 ---
 
