@@ -7,40 +7,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crear Persona - Gestión de Usuarios</title>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-	<header>
-		<h1>Gestión de Usuarios - Crear</h1>
-	</header>
-
-	<main>
-		<section aria-labelledby="form-crear-titulo">
-			<h2 id="form-crear-titulo">Nueva persona</h2>
+	<main class="container">
+		<section class="card" aria-labelledby="form-crear-titulo">
+			<header class="page-header">
+				<span class="badge">Nuevo registro</span>
+				<h1 id="form-crear-titulo">Gestión de Usuarios - Crear</h1>
+				<p class="subtitle">Completa los datos para registrar una nueva persona.</p>
+			</header>
 
 			<c:if test="${not empty error}">
-				<p role="alert"><c:out value="${error}" /></p>
+				<div class="alert alert-error" role="alert">
+					<c:out value="${error}" />
+				</div>
 			</c:if>
 
-			<form method="post" action="CrearPersona">
-				<div>
-					<label for="cedula">Cédula:</label>
+			<form method="post" action="CrearPersona" class="form-grid">
+				<div class="form-group">
+					<label for="cedula">Cédula</label>
 					<input type="text" id="cedula" name="cedula" value="<c:out value='${persona.cedula}' />" maxlength="10" pattern="[0-9]{1,10}" inputmode="numeric" title="La cédula debe contener solo números (máximo 10 dígitos)." required>
+					<small class="field-hint">Solo números, máximo 10 dígitos.</small>
 				</div>
 
-				<div>
-					<label for="nombre">Nombre:</label>
+				<div class="form-group">
+					<label for="nombre">Nombre</label>
 					<input type="text" id="nombre" name="nombre" value="<c:out value='${persona.nombre}' />" maxlength="100" required>
 				</div>
 
-				<div>
-					<label for="apellido">Apellido:</label>
+				<div class="form-group">
+					<label for="apellido">Apellido</label>
 					<input type="text" id="apellido" name="apellido" value="<c:out value='${persona.apellido}' />" maxlength="100" required>
 				</div>
 
-				<div>
-					<button type="submit">Guardar</button>
-					<a href="listar">Volver al listado</a>
+				<div class="form-actions">
+					<button type="submit" class="btn btn-primary">Guardar</button>
+					<a href="listar" class="btn btn-secondary">Volver al listado</a>
 				</div>
 			</form>
 		</section>
